@@ -8,7 +8,8 @@ pygame.init()
 pygame.Surface.unlock
 
 ball = pygame.image.load("José.jpg")
-wall = pygame.image.load("wall.jpg")
+wall = pygame.image.load("wall.png")
+WallTiles = []
 ballrect = ball.get_rect()
 clock = pygame.time.Clock()
 
@@ -31,17 +32,12 @@ with open("mapa.json", "r") as f:
 global PlayerPos
 PlayerPos = [2, 2]
 
-wall_texture = []
-for x in range(rays):
-    wall_texture.append()
-    
-#my_image = pygame.image.load("image.png")
-#Create a new surface
-#surf = pygame.Surface((X, Y))
-#X and Y are horizontal and vertical dimensions in px respectively.
-#Place the image on the surface
-#surf.blit( my_image, (A, B), (C, D, E, F) )
-#A and B are the distance from the top left corner. This places the image on the surface A px down and B px left.
+#Creating a list with all the tiles we need
+for WallX in range(rays):
+    rect = pygame.Rect(wall.get_width() / rays * WallX, 0, wall.get_width() / (rays-10), wall.get_height())
+    WallX = wall.subsurface(rect).copy()
+    WallTiles.append(WallX)
+
 
 def LocatePlayer():
     
@@ -90,7 +86,10 @@ jugando = True
 
 def linea(xPos, distance, height):
     
-    pygame.draw.rect(screen, ( int(pos(252 - distance *5)),  int(pos(226 - distance *5)),  int(pos(80 - distance *5))), ((960 / rays) * xPos, screen.get_rect().center[1] - (height / 2), (960 / rays), height))
+    #pygame.draw.rect(screen, ( int(pos(252 - distance *5)),  int(pos(226 - distance *5)),  int(pos(80 - distance *5))), ((960 / rays) * xPos, screen.get_rect().center[1] - (height / 2), (960 / rays), height))
+    screen.blit(pygame.transform.scale(WallTiles[xPos], (WallTiles[xPos].get_width(), height)), ((960 / rays) * xPos, screen.get_rect().center[1] - (height / 2)))
+    #Need to fix X deformation
+
 
 time.sleep(0.5)
 
